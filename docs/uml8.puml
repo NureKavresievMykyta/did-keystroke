@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+start
+:Зібрати події натискання і відпускання;
+:Перевірити порядок і кількість подій;
+if (Вектор коректний?) then (так)
+ :Обчислити H, DD, UD у секундах;
+ :Застосувати збережене масштабування;
+ :Оцінити відхилення від профілю;
+ :Калібрувати ризик за валідаційною сесією;
+ :Оракул викликає Risk.record;
+ :Отримати подію Recorded;
+else (ні)
+ :Запросити повторне введення;
+endif
+stop
+@enduml

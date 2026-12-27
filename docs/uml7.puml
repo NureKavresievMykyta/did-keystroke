@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+node "ПК користувача\nБраузер і гаманець" as B
+node "Сервер API\nFastAPI" as A
+node "Вузол оракула\nPython" as O
+artifact "Модель" as M
+database "Сервер даних\nPostgreSQL" as P
+node "Вузол Hardhat\nIdentity, Credentials, Risk" as E
+B --> A : HTTPS
+A --> O : внутрішній API
+O --> M : читання
+O --> P : TLS
+A --> P : TLS
+O --> E : JSON RPC
+A --> E : JSON RPC
+B --> E : транзакції
+@enduml

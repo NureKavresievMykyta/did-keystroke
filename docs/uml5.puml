@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+actor "Клієнт" as U
+participant API
+participant Identity as I
+participant Credentials as C
+participant "Оракул" as O
+participant "Модель" as M
+participant Risk as R
+API --> U : одноразовий виклик
+U -> API : підпис, VC, часові ознаки
+API -> I : resolve(id)
+API -> C : valid(vc, id)
+alt підпис та VC дійсні
+ API -> O : request, service, ознаки, профіль
+ O -> M : оцінити
+ M --> O : risk, model
+ O -> R : record(service, request, risk, model, until)
+ R --> API : Recorded(request, stepUp, model)
+ alt високий ризик
+  API --> U : додаткове підтвердження
+ else низький ризик
+  API --> U : сесія після повторної перевірки
+ end
+else недійсний підпис або VC
+ API --> U : відмова
+end
+@enduml

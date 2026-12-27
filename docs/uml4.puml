@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+actor "Власник" as U
+participant "Гаманець" as W
+participant Identity as I
+participant "Видавець" as V
+participant Credentials as C
+U -> W : створити ключ, обрати 3 довірені адреси
+W -> I : create(id, key, guardians)
+I --> W : Created
+W -> V : підтвердити контроль DID
+V -> I : resolve(id)
+I --> V : key, epoch
+V -> C : issue(vc, id, expiry)
+C -> I : resolve(id)
+C --> V : Issued
+V --> W : підписане посвідчення
+U -> W : змінити ключ
+W -> I : rotate(id, key)
+I --> W : Rotated, нова версія
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+class Identity {
+ -keys : mapping
+ -guardians : mapping
+ -votes : mapping
+ +create(id, key, guardians)
+ +resolve(id)
+ +rotate(id, key)
+ +approve(id, key, epoch, until)
+ <<event>> Created, Rotated
+ <<event>> Approved
+ <<modifier>> onlyOwner
+ <<modifier>> onlyGuardian
+}
+class Credentials {
+ -issuers : mapping
+ -registry : mapping
+ +setIssuer(issuer, enabled)
+ +issue(vc, id, expiry)
+ +revoke(vc)
+ +valid(vc, id)
+ <<event>> IssuerSet, Issued, Revoked
+ <<modifier>> onlyAdmin
+ <<modifier>> onlyIssuer
+}
+class Risk {
+ -policy : mapping
+ -used : mapping
+ +setPolicy(service, limit, model)
+ +record(service, request, risk, model, until)
+ <<event>> PolicySet, Recorded
+ <<modifier>> onlyService
+ <<modifier>> onlyOracle
+}
+Credentials --> Identity : resolve
+class API
+API --> Identity
+API --> Risk
+API --> Credentials
+@enduml

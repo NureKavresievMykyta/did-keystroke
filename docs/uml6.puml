@@ -1,0 +1,18 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+[*] --> Active : create
+state "Чинний ключ" as Active
+state "Очікує другої згоди" as Pending
+state "Нова версія ключа" as Updated
+Active --> Pending : approve / 1 з 3
+Pending --> Active : строк минув
+Pending --> Updated : approve / 2 з 3
+Active --> Updated : rotate
+Pending --> Updated : rotate / старі голоси недійсні
+Updated --> Active : epoch збільшено
+@enduml

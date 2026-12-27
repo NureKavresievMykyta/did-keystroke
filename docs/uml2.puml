@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+[Клієнт: гаманець і VC] as W
+[Клієнт: форма] as U
+[Сервер: API] as S
+[Сервер: оракул] as O
+[Сервер: модель] as M
+database "PostgreSQL" as D
+[EVM: Identity] as I
+[EVM: Credentials] as C
+[EVM: Risk] as R
+W --> S : підпис і VC
+U --> S : часові інтервали
+S --> O : запит
+O --> M
+M --> D : шаблон
+O --> R : record
+S --> C : valid
+C --> I : resolve
+S --> I : resolve
+S --> R : політика
+@enduml

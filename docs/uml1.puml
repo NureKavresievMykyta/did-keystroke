@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 160
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam monochrome true
+left to right direction
+actor "Власник" as U
+actor "Довірена особа" as G
+actor "Видавець" as I
+rectangle "Перевірка ідентичності" {
+usecase "Створити DID / змінити ключ" as A
+usecase "Відновити доступ" as B
+usecase "Видати / відкликати VC" as C
+usecase "Увійти та підтвердити дію" as D
+usecase "Обчислити ризик" as E
+usecase "Задати поріг і перевірити VC" as F
+usecase "Переглянути журнал" as H
+}
+actor "Сервіс" as S
+actor "Оракул" as O
+actor "Аудитор" as R
+U --> A
+U --> B
+G --> B
+I --> C
+actor "Адміністратор" as Admin
+Admin --> (Керувати видавцями)
+U --> D
+D ..> E : <<include>>
+E <-- O
+F <-- S
+D <-- S
+H <-- R
+@enduml
