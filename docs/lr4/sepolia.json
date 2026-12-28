@@ -1,0 +1,42 @@
+[
+  {
+    "tx": "0xd442401ee0ec15cbf96cbcdb00d76b8a1a79d91ec82e8a354c66214301451010",
+    "ms": 10418,
+    "block": 12431882,
+    "gas": 466229,
+    "start": 1798486514549,
+    "route": "indirect"
+  },
+  {
+    "tx": "0x885ed49f7782cbdf10a7ba16e680d508f7016f03872bee010ccb242a6ea5d506",
+    "ms": 9571,
+    "block": 12431883,
+    "gas": 207383,
+    "start": 1798486528337,
+    "route": "indirect"
+  },
+  {
+    "tx": "0xf804d8d6d7ad5853d2f898afab78531fb5c07b85e24e73c0a0622bb688413dac",
+    "ms": 7842,
+    "block": 12431884,
+    "gas": 207395,
+    "start": 1798486540574,
+    "route": "indirect"
+  },
+  {
+    "tx": "0x7616120d35c12131d3ce165b9acc821e0a087e38603f7845a97b222d2ab1b298",
+    "ms": 10185,
+    "block": 12431885,
+    "gas": 207383,
+    "start": 1798486551046,
+    "route": "indirect"
+  },
+  {
+    "tx": "0x0bb14ef09e7711c2f66e537b05729b67205af43ef4039febd68700fe0c3ec672",
+    "ms": 9508,
+    "block": 12431886,
+    "gas": 28011,
+    "start": 1798486563602,
+    "route": "direct"
+  }
+]
