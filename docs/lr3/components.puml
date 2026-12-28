@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+actor "Власник" as U
+actor "Аудитор" as A
+component "Браузер\nethers.js" as W
+component "API та видавець\nNode.js" as B
+component "Оракул\npredict.js" as O
+database "Пакети JSON\nжурнал" as D
+artifact "network.json\nMLP" as M
+rectangle "Hardhat 31337" {
+ [Identity] as I
+ [Credentials] as C
+ [Risk] as R
+}
+U --> W
+A --> W
+W --> B : HTTP
+B --> O : x
+O --> M : ваги
+B --> D
+W --> I : create, rotate
+B --> C : issue, valid
+C --> I
+O --> R : record
+W --> R : Recorded
+@enduml

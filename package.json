@@ -16,7 +16,8 @@
     "explorer": "node scripts/explorer.js",
     "sepolia": "hardhat run scripts/deploy.js --network sepolia",
     "verify": "hardhat run scripts/verify.js --network sepolia",
-    "wallet": "hardhat compile && node scripts/wallet.js"
+    "wallet": "hardhat compile && node scripts/wallet.js",
+    "lab3": "hardhat compile && node lab3/start.js"
   },
   "keywords": [],
   "author": "",

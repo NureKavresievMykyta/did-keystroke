@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 155
+skinparam shadowing false
+skinparam defaultFontName Arial
+participant "Гаманець" as W
+participant "API" as B
+participant "Identity" as I
+participant "Credentials" as C
+participant "Оракул" as O
+participant "Risk" as R
+B -> R : setPolicy(36, SHA-256)
+W -> I : create
+W -> B : /issue
+B -> C : issue
+loop Два ритми, один ключ
+W -> B : /challenge
+B -> C : valid
+B --> W : message, request
+W -> B : /login, підпис, x
+B -> I : resolve
+B -> C : valid
+B -> O : пакет
+O -> O : MLP, SHA-256
+O -> R : record
+R --> B : квитанція, decisions
+B --> W : бал, чинники, tx
+end
+W -> I : rotate
+W -> R : події Recorded
+W -> B : /verify
+B -> R : decisions
+B --> W : результат порівняння
+@enduml

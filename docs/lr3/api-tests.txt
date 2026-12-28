@@ -1,0 +1,27 @@
+✔ chain (24.4621ms)
+✔ registered SHA-256 and threshold (22.5565ms)
+✔ unknown endpoint (1.9263ms)
+✔ reject invalid wallet (2.393ms)
+✔ fund demo wallet (46.0642ms)
+✔ unknown DID (27.5731ms)
+✔ challenge requires VC (122.9894ms)
+✔ issue receipt (121.7105ms)
+✔ duplicate VC (68.1266ms)
+✔ wrong signer (59.2659ms)
+✔ invalid feature count (56.1181ms)
+✔ reject outlier above clip (55.8945ms)
+✔ record decision (166.4562ms)
+✔ idempotent request (17.2533ms)
+✔ one Recorded event (15.0845ms)
+✔ original packet (28.7017ms)
+✔ changed packet (16.3512ms)
+✔ missing receipt (14.6875ms)
+✔ reject invalid file key (0.9161ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1104.7749

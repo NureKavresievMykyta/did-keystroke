@@ -1,0 +1,19 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ритм | Реєстр DID</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#132f42;font:16px/1.45 "Segoe UI",sans-serif}header{background:#102e40;color:white}header>div,main{max-width:1100px;margin:auto;padding:20px 30px}header>div,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header b{font-size:24px;letter-spacing:2px}header span{margin-left:auto;color:#94e5d5}main{padding-top:28px}h1,h2,p{margin:0 0 12px}h1{font-size:30px}h2{font-size:20px}nav{margin-bottom:22px}button,a{font:600 15px "Segoe UI";color:#075e60;cursor:pointer}button{padding:12px 16px;background:#ddf1ec;border:0;border-radius:8px}button:hover{box-shadow:0 0 0 2px #249988}button.on,.primary{background:#006961;color:white}button:disabled{opacity:.45;cursor:default;box-shadow:none}section,article{background:white;border:1px solid #dce5e8;padding:22px;border-radius:14px;margin-bottom:15px}small{display:block;color:#476475;font-size:14px}code,a{overflow-wrap:anywhere}code{font-size:14px}#status{background:#d9e9f2;padding:13px 18px;border-radius:8px;margin-bottom:16px;color:#164962}#status.err,.warn{background:#fff0dd;color:#853b15}#status a{font:14px Consolas}#score{font-size:40px;font-weight:bold;color:#046a63}#score.warn{color:#953c14}#plot{height:10px;background:#e6eeee;position:relative;border-radius:5px;margin:10px 0 15px}#bar{height:100%;background:#16887e;border-radius:5px}#mark{position:absolute;top:-5px;height:20px;width:3px;background:#122c40}.factors{display:flex;gap:10px;flex-wrap:wrap}.factors b{background:#eff4f8;padding:8px 13px;border-radius:7px;font-size:14px}article{border-left:5px solid #00877c}article.bad{border-left-color:#d47b22}article p{font:14px Consolas;margin:6px 0;overflow-wrap:anywhere}dialog{width:min(600px,90%);border:none;border-radius:12px;padding:26px}pre{white-space:pre-wrap;overflow-wrap:anywhere}dialog::backdrop{background:#132f4277}.space{margin-top:14px}
+</style>
+<header><div><b>▥ РИТМ</b> <small style="color:#cee2e8">Цифрова ідентичність</small><span id="net">Перевірка мережі</span></div></header>
+<main>
+<nav><button id="home" class="on">Власник</button><button id="audit">Аудитор</button><a href="/api.md" target="_blank">API</a></nav>
+<div id="status" role="status">Підготовка моделі…</div>
+<div id="owner">
+<section><h1>Доступ до бібліотеки</h1><p id="key">Підключіть тестовий гаманець для локальної мережі Hardhat.</p>
+<div class="row"><button id="local" class="primary">Тестовий гаманець</button><button id="meta">MetaMask</button><button id="create" disabled>1. Створити DID</button><button id="issue" disabled>2. Отримати посвідчення</button><button id="rotate" disabled>Змінити ключ</button></div>
+<small class="space" id="did">Ідентифікатор ще не створено</small></section>
+<section><h2>Перевірка ритму набору</h2><p>Два синтетичні приклади для того самого ключа або власний JSON із 31 відхиленням.</p>
+<div class="row"><button disabled id="normal" class="primary">Звичний ритм</button><button disabled id="odd">Сторонній ритм</button><input type="file" id="file" accept=".json" disabled></div></section>
+<section id="result" hidden><div id="score"></div><div id="plot"><div id="mark"></div><div id="bar"></div></div><p id="out"></p><div class="factors" id="factors"></div><small class="space">Зміна оцінки у відсоткових пунктах порівняно із зануленням однієї ознаки.</small></section></div>
+<div id="journal" hidden><h1>Аудит рішень</h1><p>Події Recorded з контракту Risk · останні записи вгорі</p><div id="entries"></div></div>
+<small>Версія MLP · SHA-256</small><code id="version"></code>
+<dialog id="receipt"><h2>Квитанція Hardhat</h2><pre id="detail"></pre><button onclick="this.parentElement.close()">Закрити</button></dialog>
+</main><script src="/ethers.js"></script><script src="/app.js"></script></html>
