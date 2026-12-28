@@ -11,7 +11,16 @@ Node.js 24. Виконайте npm.cmd ci, npm.cmd test та npm.cmd run demo. �
 | Credentials | 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 |
 | Risk | 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0 |
 
-Адреси наведені для чистого локального стенда. Розгортання в Sepolia та верифікацію ще не підтверджено.
+## Ethereum Sepolia (11155111)
+
+| Контракт | Адреса в Etherscan | Блок і транзакція | Газ | Код |
+|---|---|---:|---:|---|
+| Identity | [0x8E3Bd7A6EcbA6ff0b30A66a201909D9528526205](https://sepolia.etherscan.io/address/0x8E3Bd7A6EcbA6ff0b30A66a201909D9528526205#code) | [12431432](https://sepolia.etherscan.io/tx/0x43c1aa0d1ba09f15f9fc78a96a3811d215204ad7a430f293bcd3549d8920c8f1) | 5123841 | [Sourcify](https://repo.sourcify.dev/11155111/0x8E3Bd7A6EcbA6ff0b30A66a201909D9528526205/) |
+| Credentials | [0x363E8e95343956aA0AD025324d5550B3db3c5dC3](https://sepolia.etherscan.io/address/0x363E8e95343956aA0AD025324d5550B3db3c5dC3#code) | [12431443](https://sepolia.etherscan.io/tx/0x9bf1f91deb196d58b9997f6f56aaddf195cee2ca0157af69a3d48eade775bdff) | 3734147 | [Sourcify](https://repo.sourcify.dev/11155111/0x363E8e95343956aA0AD025324d5550B3db3c5dC3/) |
+| Risk | [0x24BC40ea9F29262360953c143e61543bD375BFBd](https://sepolia.etherscan.io/address/0x24BC40ea9F29262360953c143e61543bD375BFBd#code) | [12431447](https://sepolia.etherscan.io/tx/0xba28073c679ef4782f25023b6fd5ce13a1984d7770a8f975c16d714c2db2f4f9) | 4242703 | [Sourcify](https://repo.sourcify.dev/11155111/0x24BC40ea9F29262360953c143e61543bD375BFBd/) |
+
+[Квитанції](results/sepolia.json) містять хеші трьох транзакцій створення. Звірено байткод і параметри конструкторів. Credentials і Risk посилаються на той самий Identity. Команда npm.cmd run demo відтворює вхід локально, без витрат Sepolia ETH. Повторне розгортання для перегляду не потрібне.
+
 
 ## ЛР 1. Аналіз та проєктування
 [Виконаний ноутбук](notebooks/CMU_EDA.ipynb) та проєктна документація.
