@@ -2,7 +2,14 @@ const $=id=>document.getElementById(id),e=ethers
 let cfg,rpc,wallet,id,ready=false,busy=false
 const rand=()=>e.hexlify(e.randomBytes(32))
 async function api(path,data={}){
- const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ let r
+ try{
+  r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),
+   signal:AbortSignal.timeout(path==='login'?5000:15000)})
+ }catch(err){
+  if(path==='login')throw Error('Оракул не відповів. Вхід не дозволено. Перевірте аудит перед новою спробою.')
+  throw Error('Сервер недоступний. Перевірте локальний стенд.')
+ }
  const val=await r.json();if(!r.ok)throw Error(val.error);return val
 }
 function txLink(tx){
