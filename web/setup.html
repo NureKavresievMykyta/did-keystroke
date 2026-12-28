@@ -1,0 +1,7 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ЛР 2 · Реєстр DID</title>
+<style>body{background:#eef3f7;color:#162f47;font:17px/1.55 "Segoe UI",sans-serif;margin:5vh auto;max-width:800px;padding:18px}section{background:white;border-radius:16px;padding:23px}button,a{color:#0b635e;font-weight:bold}button{font-size:17px;border:0;border-radius:8px;background:#0c6059;color:white;padding:12px 18px;margin:7px 0;cursor:pointer}button:disabled{opacity:.45}li{padding:7px 0}#log{background:#def1ef;padding:14px;border-radius:8px}p,li{overflow-wrap:anywhere}h1{margin:0}small{letter-spacing:2px}input{width:92%;padding:12px;font-size:16px}</style>
+<small>ЛР 02 / ETHEREUM SEPOLIA</small><h1>Реєстр цифрової ідентичності</h1>
+<p>Три окремі транзакції з тестового акаунта адміністратора. Сума переказу 0 ETH. Комісія сплачується тестовим ефіром.</p>
+<section><button id="connect">Підключити MetaMask</button><p id="account"></p><label>Публічна адреса другого тестового акаунта для ролі оракула<input id="oracle" maxlength="42" placeholder="0x…"></label><ol id="steps"></ol><p id="log">Оберіть Sepolia в MetaMask.</p><button id="step" disabled>Наступна операція</button> <button id="save" disabled>Завантажити did-sepolia.json</button></section>
+<p>Після трьох підтверджень збережіть JSON з публічними адресами й хешами транзакцій. Не вводьте приватний ключ чи фразу відновлення.</p>
+<script src="/ethers.js"></script><script src="/setup.js"></script></html>
