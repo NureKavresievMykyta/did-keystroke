@@ -14,3 +14,7 @@ node_modules/
 artifacts/
 cache/
 *.log
+
+coverage/
+coverage.json
+did-sepolia.json

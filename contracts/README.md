@@ -1,1 +1,1 @@
-Заплановано для наступних лабораторних робіт: Identity, Credentials та Risk.
+Реалізація у трьох файлах Solidity. Див. [ЛР 2](../docs/lr2/README.md).
