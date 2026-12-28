@@ -1,0 +1,22 @@
+> npm run deploy
+Identity 0x5FbDB2315678afecb367f032d93F642f64180aa3 741901
+Credentials 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 546715
+Risk 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0 628053
+> npm run seed
+SEED | issuer active | threshold 70 | model stub-v1
+> npm run scenario
+DID | Active | epoch 1
+VC | valid = true
+ORACLE | score 18 | limit 70 | stepUp false | block 8
+LOGIN | 0x70997970 ALLOW
+ORACLE | score 87 | limit 70 | stepUp true | block 9
+LOGIN | 0x70997970 SECOND_FACTOR
+ROTATION | epoch 2 | old key INVALID_KEY | VC valid
+REVOKE | valid = false
+> npm run integrity
+original.json 0xcc524d5974e23b68161f0466cf6a0e3aee16e6887b54c7dd67b94f1be7761339
+matches Risk.inputHash: true
+changed.json 0x6db48e60a5b6351066a01b2182aa4cbd2856adf5834db78cc3045eb87a779067
+matches Risk.inputHash: false
+> npm run oracle
+ORACLE | score 25 | limit 70 | stepUp false | block 12

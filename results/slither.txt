@@ -1,0 +1,23 @@
+INFO:Detectors:
+Detector: unused-return
+Credentials.issue(bytes32,bytes32,uint64) (contracts/Credentials.sol#38-46) ignores return value by identity.resolve(id) (contracts/Credentials.sol#43)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: timestamp
+Credentials.issue(bytes32,bytes32,uint64) (contracts/Credentials.sol#38-46) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiry <= block.timestamp (contracts/Credentials.sol#42)
+Credentials.valid(bytes32,bytes32) (contracts/Credentials.sol#58-62) uses timestamp for comparisons
+	Dangerous comparisons:
+	- v.id == id && ! v.revoked && issuers[v.issuer] && block.timestamp < v.expiry && ! identity.paused() (contracts/Credentials.sol#60-61)
+Identity.state(bytes32) (contracts/Identity.sol#60-65) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < p.until (contracts/Identity.sol#63)
+Identity.approve(bytes32,address,uint64,uint64) (contracts/Identity.sol#99-116) uses timestamp for comparisons
+	Dangerous comparisons:
+	- until <= block.timestamp || until > block.timestamp + 86400 (contracts/Identity.sol#104)
+Risk.record(address,bytes32,uint8,bytes32,bytes32,uint64) (contracts/Risk.sol#59-71) uses timestamp for comparisons
+	Dangerous comparisons:
+	- until <= block.timestamp || until > block.timestamp + 90 (contracts/Risk.sol#64)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (5 contracts with 102 detectors), 6 result(s) found

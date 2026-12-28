@@ -1,0 +1,22 @@
+
+> did-keystroke@1.0.0 demo
+> hardhat run scripts/demo.js
+
+Identity 0x5FbDB2315678afecb367f032d93F642f64180aa3 741901
+Credentials 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 546715
+Risk 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0 628053
+SEED | issuer active | threshold 70 | model stub-v1
+DID | Active | epoch 1
+VC | valid = true
+(node:20264) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ORACLE | score 18 | limit 70 | stepUp false | block 8
+LOGIN | 0x70997970 ALLOW
+ORACLE | score 87 | limit 70 | stepUp true | block 9
+LOGIN | 0x70997970 SECOND_FACTOR
+ROTATION | epoch 2 | old key INVALID_KEY | VC valid
+REVOKE | valid = false
+original.json 0x23608248b66213bd07ec4330e76e9d4ff5f6dced859f1029291f4606e26d3b6d
+matches Risk.inputHash: true
+changed.json 0x297cbca87872f682294f4623a7d821b4430c0d989dfd6dec4d39a04c43afcd7b
+matches Risk.inputHash: false

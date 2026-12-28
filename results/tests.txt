@@ -1,0 +1,81 @@
+
+> did-keystroke@1.0.0 test
+> hardhat test
+
+
+
+  DID / LR2
+    Identity
+      ✔ missing DID
+      ✔ resolve unknown
+      ✔ creation event
+      ✔ duplicate DID
+      ✔ guardian zero
+      ✔ guardian owner
+      ✔ guardian duplicate
+      ✔ active profile
+      ✔ rotation by stranger
+      ✔ invalid key zero
+      ✔ invalid key same
+      ✔ invalid key guardian
+      ✔ only guardian
+      ✔ outdated epoch
+      ✔ vote at deadline
+      ✔ over one day
+      ✔ first vote
+      ✔ Pending: same vote cannot finalize
+      ✔ different key
+      ✔ different deadline
+      ✔ two of three
+      ✔ expired proposal replaced
+      ✔ owner cancels pending
+      ✔ admin only
+      ✔ pause and resume
+      ✔ repeated pause
+      ✔ resume active
+    Credentials
+      ✔ admin only
+      ✔ empty issuer
+      ✔ issuer event
+      ✔ no issuer role
+      ✔ unknown subject
+      ✔ expired credential
+      ✔ issued event
+      ✔ duplicate number
+      ✔ wrong DID
+      ✔ issuer suspended
+      ✔ before / at expiry
+      ✔ wrong revoker
+      ✔ revoked twice
+    Risk
+      ✔ invalid initial oracle
+      ✔ change forbidden
+      ✔ no zero oracle
+      ✔ no same oracle
+      ✔ oracle replaced
+      ✔ invalid limit
+      ✔ empty model
+      ✔ policy event
+      ✔ only oracle
+      ✔ score above 100
+      ✔ empty request
+      ✔ empty hash
+      ✔ no policy
+      ✔ invalid version
+      ✔ wrong version
+      ✔ exact deadline
+      ✔ excess TTL
+      ✔ replay
+      ✔ score 0
+      ✔ score 69
+      ✔ score 70
+      ✔ score 100
+    Integration
+      ✔ pause across all contracts
+      ✔ DID survives rotation; old key rejected
+      ✔ policy snapshot survives updates
+      ✔ pause blocks recovery and rotation
+
+
+  66 passing (1s)
+

@@ -1,0 +1,39 @@
+{
+  "before": {
+    "deploy Identity": 743389,
+    "deploy Credentials": 546715,
+    "deploy Risk": 615256,
+    "setIssuer": 48919,
+    "setPolicy": 73511,
+    "create": 141650,
+    "issue": 82362,
+    "record 18": 150140,
+    "record 87": 150140,
+    "rotate": 46259,
+    "revoke": 28431,
+    "approve 1": 64535,
+    "approve 2": 48540,
+    "stop true": 44910,
+    "setOracle": 31391,
+    "stop false": 22987
+  },
+  "after": {
+    "deploy Identity": 741901,
+    "deploy Credentials": 546715,
+    "deploy Risk": 628053,
+    "setIssuer": 48919,
+    "setPolicy": 73511,
+    "create": 119544,
+    "issue": 80258,
+    "record 18": 106501,
+    "record 87": 106501,
+    "rotate": 43525,
+    "revoke": 28431,
+    "approve 1": 81622,
+    "approve 2": 43820,
+    "stop true": 44910,
+    "setOracle": 31391,
+    "stop false": 22987
+  },
+  "total": 484760
+}

@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+skinparam monochrome true
+skinparam shadowing false
+class Identity {
+ -profiles: mapping(bytes32 => Profile)
+ +admin: address
+ +create(salt, guardians)
+ +resolve(id)
+ +state(id)
+ +rotate(id, next)
+ +approve(id, next, epoch, until)
+ +stop(on)
+ +paused()
+ <<event>> Created, Approved, Rotated
+ <<event>> Paused, Unpaused
+}
+class Credentials {
+ +issuers: mapping
+ +entries: mapping
+ +setIssuer(issuer, enabled)
+ +issue(vc, id, expiry)
+ +revoke(vc)
+ +valid(vc, id)
+ <<event>> IssuerSet, Issued, Revoked
+}
+class Risk {
+ +oracle: address
+ +policy: mapping
+ +decisions: mapping
+ +setPolicy(limit, model)
+ +setOracle(next)
+ +record(service, request, score, model, inputHash, until)
+ <<event>> PolicySet, OracleSet, Recorded
+}
+Credentials --> Identity : resolve / admin / paused
+Risk --> Identity : admin / paused
+@enduml

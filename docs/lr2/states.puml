@@ -1,0 +1,13 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+skinparam monochrome true
+skinparam shadowing false
+[*] --> Missing
+Missing --> Active : create / epoch = 1
+Active --> Active : rotate / epoch + 1
+Active --> Pending : approve / 1 з 3
+Pending --> Active : approve / 2 з 3, epoch + 1
+Pending --> Active : rotate / epoch + 1
+Pending --> Active : час >= until / без заміни
+@enduml
